@@ -8,14 +8,14 @@
 
 ---
 
-## 🔗 工程文件地址
+## 工程文件地址
 
 本工程开源代码已托管于 GitHub 仓库：
 👉 [https://github.com/Bairong-Xdynamics/VoiceAI-Embedded.git](https://github.com/Bairong-Xdynamics/VoiceAI-Embedded.git)
 
 ---
 
-## 🛠️ 硬件引脚接线说明
+## 硬件引脚接线说明
 
 为了使固件能够正常采集人声并播放语音，请在面包板上按照以下引脚映射完成硬件搭接：
 
@@ -28,11 +28,11 @@
 
 ---
 
-## 🚀 快速上手与固件编译 (WebRTC 版本)
+## 快速上手与固件编译 (WebRTC 版本)
 
 请确保您的 Windows 环境下已经成功安装并部署了官方 **`ESP-IDF v5.5.4 Offline Installer`** 编译链。
 
-### 💡 编译与烧录步骤
+### 编译与烧录步骤
 
 请按以下指令顺序在本地终端中进行配置、编译与烧录（推荐使用设备右侧的 USB 烧录串口）：
 
@@ -48,7 +48,7 @@
    ```powershell
    idf.py menuconfig
    ```
-   > 📌 **菜单配置提示**：在 `menuconfig` 菜单界面中，进入 `Xiaozhi Assistant` 设置。请在此处勾选 `Wakenet model with AFE`（开启声学前端 AFE 算法），并配置您的 Wi-Fi SSID、密码以及专属的 `robotKey` 和 `robotToken`。
+   >  **菜单配置提示**：在 `menuconfig` 菜单界面中，进入 `Xiaozhi Assistant` 设置。请在此处勾选 `Wakenet model with AFE`（开启声学前端 AFE 算法），并配置您的 Wi-Fi SSID、密码以及专属的 `robotKey` 和 `robotToken`。
 
 4. **清理本地编译缓存**（在更换开发板或修改 `sdkconfig` 后推荐执行）
    ```powershell
@@ -72,7 +72,7 @@
 
 ---
 
-## 📝 云端大模型 Agent 提示词（Prompt）工程调优
+## 云端大模型 Agent 提示词（Prompt）工程调优
 
 为了降低大语言模型的“虚假幻觉”，并在通过 API 实时交互时保障系统响应的流畅度，智能体开发平台中使用了以下深度优化后的系统提示词：
 
@@ -84,7 +84,7 @@
 
 ---
 
-## ⚠️ 已知协议局限性与避坑指南
+## 已知协议局限性与避坑指南
 
 ### 1. 雅格拉 WebRTC 实时流网关异步死锁
 如果您在硬件提问中调用了外部天气等 API 插件（或使用了联网搜索 Web Search），大模型在等待接口返回的中间停顿期（2~5 秒）内，云端 WebRTC 媒体网关会因长时间收不到文本流发生线程挂起，从而导致开发板串口在 61 秒时报出 `Protocol: Channel timeout 61 seconds` 错误。
